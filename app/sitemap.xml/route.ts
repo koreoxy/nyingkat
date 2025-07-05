@@ -4,7 +4,7 @@ import { NextResponse } from "next/server";
 const prisma = new PrismaClient();
 
 export async function GET() {
-  const baseUrl = "https://nyingkat.vercel.app"; // Ganti dengan domain kamu
+  const baseUrl = "https://nyingkat.vercel.app";
 
   const urls = await prisma.url.findMany({
     select: { short: true, createdAt: true },

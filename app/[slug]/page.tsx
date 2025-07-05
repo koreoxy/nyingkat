@@ -1,16 +1,15 @@
-// app/[slug]/page.tsx
 import { PrismaClient } from "@prisma/client";
 import { redirect } from "next/navigation";
 
 const prisma = new PrismaClient();
 
-export default async function RedirectPage({
-  params,
-}: {
-  params: { slug: string };
+export default async function RedirectPage(props: {
+  params: Promise<{ slug: string }>;
 }) {
+  const { slug } = await props.params;
+
   const urlData = await prisma.url.findUnique({
-    where: { short: params.slug },
+    where: { short: slug },
   });
 
   if (urlData?.original) {

@@ -12,7 +12,6 @@ import {
   XCircle,
   Copy,
   Heart,
-  DollarSign,
   ExternalLink,
   HandHeart,
 } from "lucide-react";
